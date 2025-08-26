@@ -1,0 +1,282 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  background: #0b0b0f;
+  color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-size: 1.05rem;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, #6a1b9a, #8e24aa, #9c27b0);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+header h1 {
+  font-size: 2rem;
+}
+header p {
+  opacity: 0.85;
+  font-size: 1rem;
+}
+
+/* Nav */
+nav {
+  display: flex;
+  justify-content: center;
+  background: #14121a;
+  padding: 0.8rem;
+  gap: 1.2rem;
+}
+nav button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.6rem;
+  cursor: pointer;
+  position: relative;
+  padding: 0.6rem;
+  transition: color 0.3s, transform 0.2s;
+}
+nav button.active,
+nav button:hover {
+  color: #bb86fc;
+  transform: scale(1.15);
+  border-bottom: 3px solid #bb86fc;
+}
+nav .tooltip {
+  visibility: hidden;
+  opacity: 0;
+  background: #2c2c2c;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  margin-top: 0.4rem;
+}
+nav button:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Main */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.tool {
+  display: none;
+  width: 100%;
+  max-width: 700px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.tool.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+h2 {
+  text-align: center;
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
+  color: #bb86fc;
+}
+
+/* Card */
+.box {
+  background: #1a1623;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid #2c253a;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+}
+input,
+select,
+textarea,
+button {
+  margin-top: 0.4rem;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+}
+input,
+select,
+textarea {
+  background: #27212f;
+  color: #f5f5f5;
+}
+textarea {
+  resize: none;
+}
+button {
+  background: #bb86fc;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #9c6de5;
+  box-shadow: 0 0 10px #bb86fc88;
+}
+
+/* Buttons group */
+.buttons {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+/* Result wrap */
+.result-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.result-wrap input,
+.result-wrap textarea {
+  flex: 1;
+}
+.copy {
+  background: #332b40;
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+}
+.copy:hover {
+  background: #443255;
+}
+
+/* Steps */
+.steps {
+  background: #27212f;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  white-space: pre-line;
+  border-left: 4px solid #bb86fc;
+}
+.hidden {
+  display: none;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 0.8rem;
+  background: #14121a;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .box {
+    padding: 1rem;
+  }
+  nav button {
+    font-size: 1.4rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  body {
+    font-size: 1rem;
+  }
+  .row {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+}
+
+/* Align From and To inline */
+.row {
+  display: flex;
+  gap: 1.2rem;
+}
+.row label {
+  flex: 1;
+}
+
+/* Toast container - top center */
+#toast-container {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+}
+
+/* Toast style */
+.toast {
+  background: #1f1a27;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: toast-in 0.3s forwards;
+  cursor: pointer;
+}
+.toast.error {
+  background: #7b1fa2;
+}
+.toast.info {
+  background: #9c27b0;
+}
+
+/* Slide in */
+@keyframes toast-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide out */
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}

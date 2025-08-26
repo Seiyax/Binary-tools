@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Tools</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toast-container"></div>
+
+  <header>
+    <h1>⚡ Binary Tools</h1>
+    <p>Convert • Calculate • Translate</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <button class="active" onclick="showTool('conversion', this)">
+      <i class="fas fa-right-left"></i>
+      <span class="tooltip">Conversion</span>
+    </button>
+    <button onclick="showTool('calculator', this)">
+      <i class="fas fa-calculator"></i>
+      <span class="tooltip">Calculator</span>
+    </button>
+    <button onclick="showTool('translator', this)">
+      <i class="fas fa-code"></i>
+      <span class="tooltip">Translator</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- Converter -->
+    <section id="conversion" class="tool active">
+      <h2>Number Conversion</h2>
+      <div class="box">
+        <div class="row">
+          <label>From
+            <select id="fromBase">
+              <option value="2">Binary</option>
+              <option value="8">Octal</option>
+              <option value="10">Decimal</option>
+              <option value="16">Hexadecimal</option>
+            </select>
+          </label>
+          <label>To
+            <select id="toBase">
+              <option value="2">Binary</option>
+              <option value="8">Octal</option>
+              <option value="10">Decimal</option>
+              <option value="16">Hexadecimal</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Input
+          <input type="text" id="conversionInput" placeholder="Enter number">
+        </label>
+
+        <div class="buttons">
+          <button onclick="convertNumber()">Convert</button>
+          <button onclick="swapBases()">Swap</button>
+          <button onclick="resetConversion()">Reset</button>
+        </div>
+
+        <label>Result
+          <div class="result-wrap">
+            <input type="text" id="conversionResult" readonly>
+            <button class="copy"><i class="fas fa-copy"></i></button>
+          </div>
+        </label>
+
+        <div id="conversionSteps" class="steps hidden"></div>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator" class="tool">
+      <h2>Binary Calculator</h2>
+      <div class="box">
+        <label>Input 1 <input type="text" id="calcInput1" placeholder="Enter binary"></label>
+        <label>Operator 
+          <select id="calcOperator">
+            <option value="add">+</option>
+            <option value="subtract">−</option>
+            <option value="multiply">×</option>
+            <option value="divide">÷</option>
+          </select>
+        </label>
+        <label>Input 2 <input type="text" id="calcInput2" placeholder="Enter binary"></label>
+
+
+        <div class="buttons">
+          <button onclick="calculateBinary()">Calculate</button>
+          <button onclick="resetCalculator()">Reset</button>
+        </div>
+
+        <label>Result
+          <div class="result-wrap">
+            <input type="text" id="calcResult" readonly>
+            <button class="copy"><i class="fas fa-copy"></i></button>
+          </div>
+        </label>
+
+        <div id="calcSteps" class="steps hidden"></div>
+      </div>
+    </section>
+
+    <!-- Translator -->
+    <section id="translator" class="tool">
+      <h2>Binary Translator</h2>
+      <div class="box">
+        <label>Input (Text or Binary)
+          <textarea id="translatorInput" rows="3" placeholder="Enter text or binary"></textarea>
+        </label>
+        <div class="buttons">
+          <button onclick="textToBinary()">Text → Binary</button>
+          <button onclick="binaryToText()">Binary → Text</button>
+          <button class="action" onclick="resetTranslator()">Reset</button>
+        </div>
+
+        <label>Result 
+          <div class="result-wrap">
+            <textarea id="translatorResult" rows="3" readonly></textarea>
+            <button class="copy"><i class="fas fa-copy"></i></button>
+          </div>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BASTA MAY BUHAY MAY PAGSUBOK!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
